@@ -1,0 +1,1816 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>예뻐지자 수첩 — 피부과 시술 기록장</title>
+<meta name="description" content="보톡스·리프팅·피코토닝 시술 기록, 부위별 D-day 주기 관리, 스티커 달력을 한눈에! 앱 설치·가입 없이 내 브라우저에 안전하게 저장돼요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="예뻐지자 수첩 — 피부과 시술 기록장">
+<meta property="og:description" content="보톡스·리프팅·토닝 시술 이력과 D-day 주기를 귀엽게 기록하는 나만의 피부과 수첩. 가입 없이 바로 사용해요!">
+<meta property="og:image" content="https://euniiiii95.github.io/pretty-note/og-cover.jpg">
+<meta property="og:url" content="https://euniiiii95.github.io/pretty-note/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --text: #1F2430;
+  --quiet: #6B7280;
+  --faint: #9CA3AF;
+  --key: #1F2430;
+  --on-key: #FFFFFF;
+  /* Warm Macaron 3-color palette harmonized with #FFF6F9 milk baby-pink */
+  --botox-ink: #6D569E;
+  --botox-dot: #B9A3E3;
+  --botox-card: #FFFFFF;
+  --botox-chip: #F3EEFC;
+  --lift-ink: #B35D4E;
+  --lift-dot: #F2A898;
+  --lift-card: #FFFFFF;
+  --lift-chip: #FDEFE9;
+  --tone-ink: #9A7420;
+  --tone-dot: #EDD086;
+  --tone-card: #FFFFFF;
+  --tone-chip: #FBF4DE;
+  --pink-card: linear-gradient(145deg, #F69BBF 0%, #EC7DA9 100%);
+  --cal-card: linear-gradient(145deg, #F69BBF 0%, #EC7DA9 100%);
+  --pink-chip: rgba(255,255,255,.92);
+  --gray-box: #EEF0F4;
+  --chaen-box: #FFFFFF;
+  --accent: #D94F88;
+  --hair: rgba(31, 36, 48, .06);
+  --shadow: 0 8px 22px rgba(217, 118, 158, .11), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #F4F6FA;
+    --quiet: #B8C0CF;
+    --faint: #848DA0;
+    --key: #F4F6FA;
+    --on-key: #151821;
+    --botox-ink: #7DD3FC;
+    --botox-dot: #5BB8F5;
+    --botox-card: #1D212B;
+    --botox-chip: rgba(125,211,252,.16);
+    --lift-ink: #6EE7B7;
+    --lift-dot: #4CC997;
+    --lift-card: #1D212B;
+    --lift-chip: rgba(110,231,183,.16);
+    --tone-ink: #FDE047;
+    --tone-dot: #F2C94C;
+    --tone-card: #1D212B;
+    --tone-chip: rgba(242,201,76,.16);
+    --pink-card: linear-gradient(145deg, #7A234E 0%, #5B1B3E 100%);
+    --cal-card: linear-gradient(145deg, #7A234E 0%, #5B1B3E 100%);
+    --pink-chip: rgba(255,255,255,.16);
+    --gray-box: #262A34;
+    --chaen-box: #2D222B;
+    --accent: #FF8EC0;
+    --hair: rgba(255,255,255,.07);
+    --shadow: 0 6px 20px rgba(0,0,0,.32);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(34px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  background-color: #FFF6F9;
+  background-image:
+    radial-gradient(rgba(217, 79, 136, 0.085) 1px, transparent 1px),
+    linear-gradient(180deg, #FFF6F9 0%, #FFF9FB 55%, #FFF4F8 100%);
+  background-size: 16px 16px, 100% 100%;
+  background-attachment: fixed;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(165deg, #16131A 0%, #141720 100%);
+  }
+}
+
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Centered clean bold gothic title with subtle glitter glow behind */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 56px 4px;
+  min-height: 44px;
+}
+.title-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 10px;
+}
+/* Whisper-soft scattered micro sparkles (✦) around title */
+.title-sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-style: normal;
+  line-height: 1;
+  user-select: none;
+}
+.title-sparkle.s1 { top: -8px; left: -12px; font-size: 14px; color: #F28FB8; text-shadow: 0 0 6px rgba(242,143,184,.85); animation: twinkle 1.9s ease-in-out infinite; }
+.title-sparkle.s2 { top: -4px; right: -14px; font-size: 13px; color: #B9A3E3; text-shadow: 0 0 6px rgba(185,163,227,.85); animation: twinkle 2.2s ease-in-out 0.45s infinite; }
+.title-sparkle.s3 { bottom: -6px; right: 16px; font-size: 11px; color: #EDD086; text-shadow: 0 0 6px rgba(237,208,134,.9); animation: twinkle 1.8s ease-in-out 0.9s infinite; }
+.title-sparkle.s4 { bottom: -4px; left: 26px; font-size: 10px; color: #F2A898; text-shadow: 0 0 6px rgba(242,168,152,.9); animation: twinkle 2.0s ease-in-out 0.2s infinite; }
+.title-main {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.2;
+  text-align: center;
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0 6px;
+}
+.title-main::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 1px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(246,155,191,.42), rgba(242,168,152,.36), rgba(237,208,134,.36));
+  z-index: -1;
+}
+.title-main .w { display: inline-block; animation: bob 2.6s ease-in-out infinite; }
+.title-main .w1 { transform: translateY(-1px) rotate(-2deg); animation-delay: 0.00s; }
+.title-main .w2 { transform: translateY(1.5px) rotate(1.5deg); animation-delay: 0.16s; }
+.title-main .w3 { transform: translateY(-1.5px) rotate(-1.5deg); animation-delay: 0.32s; }
+.title-main .w4 { transform: translateY(1px) rotate(2deg); animation-delay: 0.48s; }
+.title-main .wsp { width: 6px; }
+.title-main .w5 { transform: translateY(-1px) rotate(-1.5deg); animation-delay: 0.64s; }
+.title-main .w6 { transform: translateY(1.5px) rotate(2deg); animation-delay: 0.80s; }
+.title-wrap::before {
+  content: none;
+}
+.head-kitty {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 5px 10px rgba(217, 118, 158, .24));
+  animation: bob 2.6s ease-in-out -0.15s infinite;
+}
+.peek-kitty {
+  position: absolute;
+  right: 4px;
+  top: -36px;
+  height: 78px;
+  width: auto;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotate(7deg);
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 7px 14px rgba(176, 110, 140, .24));
+}
+.card.cal, .doc-card {
+  overflow: visible !important;
+  margin-top: 28px;
+}
+.cat-kitty {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+/* Real Interval Bar Chart (shows true month gap trend!) */
+.chart-box {
+  background: #FFF9FB;
+  border: 1px solid rgba(31,36,48,.05);
+  border-radius: 14px;
+  padding: 10px 10px 8px;
+  margin-bottom: 4px;
+}
+.chart-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--quiet);
+  margin-bottom: 8px;
+}
+.chart-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 76px;
+  padding: 14px 4px 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chart-stage::-webkit-scrollbar { display: none; }
+.chart-target {
+  position: absolute;
+  left: 0; right: 0;
+  border-top: 1.5px dashed rgba(217,79,136,.45);
+  pointer-events: none;
+}
+.bar-col {
+  flex: 1;
+  min-width: 38px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+.bar-val {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--quiet);
+  margin-bottom: 2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.bar-rect {
+  width: 100%;
+  max-width: 22px;
+  border-radius: 6px 6px 3px 3px;
+  transition: height 220ms ease-out;
+}
+.card.upper .bar-rect, .card.jaw .bar-rect { background: var(--botox-dot); }
+.card.lift .bar-rect { background: var(--lift-dot); }
+.card.tone .bar-rect { background: var(--tone-dot); }
+.bar-rect.short { background: #F28FB8 !important; }
+.bar-lbl {
+  position: absolute;
+  bottom: -16px;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+  .chart-box { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.06); }
+}
+.doc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.doc-kitty {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(176, 128, 148, .18);
+}
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2.5px; }
+}
+@keyframes twinkle {
+  0% { opacity: .28; transform: scale(.72) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.32) rotate(90deg); }
+  100% { opacity: .28; transform: scale(.72) rotate(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .title-main .w, .head-kitty, .title-sparkle { animation: none; }
+}
+.copy-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  appearance: none;
+  border: 0;
+  background: rgba(255,255,255,.85);
+  color: var(--text);
+  font-family: Pretendard, system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 11px;
+  min-height: 34px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--shadow);
+  transition: transform 120ms ease-out;
+}
+@media (prefers-color-scheme: dark) {
+  .copy-btn { background: rgba(255,255,255,.12); }
+}
+.copy-btn:active { transform: translateY(-50%) scale(.95); }
+
+/* Segmented notebook switcher for user1 / user2 */
+.person-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: rgba(255,255,255,.62);
+  padding: 5px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+@media (prefers-color-scheme: dark) { .person-tabs { background: rgba(255,255,255,.07); } }
+.ptab {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  min-height: 40px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  background: transparent;
+  color: var(--quiet);
+  transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+}
+.ptab:active { transform: scale(.97); }
+.ptab.active.chaen { background: #FFFFFF; color: var(--botox-ink); box-shadow: 0 3px 10px rgba(31,36,48,.08); }
+.ptab.active.sunghoon { background: var(--gray-box); color: var(--text); box-shadow: 0 3px 10px rgba(31,36,48,.08); }
+@media (prefers-color-scheme: dark) {
+  .ptab.active.chaen { background: var(--botox-card); color: var(--botox-ink); }
+  .ptab.active.sunghoon { background: #363B48; color: var(--text); }
+}
+.rem-box { border: 0; text-align: left; font-family: inherit; cursor: pointer; transition: transform 120ms ease-out; }
+.rem-box:active { transform: scale(.97); }
+
+/* 1. Compact Elapsed-Time Dashboard at VERY TOP */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.dash-tile {
+  border: 1px solid var(--hair);
+  border-radius: 15px;
+  padding: 9px 8px 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 120ms ease-out, outline-color 150ms ease-out;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+.dash-tile::before {
+  content: none;
+}
+.dash-tile:active { transform: scale(.96); }
+.dash-tile.selected { outline: 2px solid #2F202C; outline-offset: -2px; }
+
+.dash-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #6B5B67;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.02em;
+}
+.dash-tile.upper .dash-label, .dash-tile.jaw .dash-label,
+.dash-tile.lift .dash-label, .dash-tile.tone .dash-label { color: #6B5B67; }
+
+.dash-elapsed {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #2B1E28;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.dash-date {
+  font-size: 9px;
+  color: #9A8A96;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+.mini-bar {
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(54,34,49,.09);
+  overflow: hidden;
+  margin-top: 3px;
+}
+.mini-bar-fill { height: 100%; border-radius: 999px; background: #5A4856; }
+.dash-tile.upper .mini-bar-fill, .dash-tile.jaw .mini-bar-fill { background: #C2B0E6; }
+.dash-tile.lift .mini-bar-fill { background: #F0AEA0; }
+.dash-tile.tone .mini-bar-fill { background: #E9CF8C; }
+
+/* 2. Compact Kitty Face Map Card */
+.map-card {
+  background: rgba(255,255,255,.78);
+  border-radius: 22px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  .map-card { background: rgba(30,34,46,.86); }
+}
+.kitty-stage {
+  position: relative;
+  width: 156px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(31, 36, 48, .10);
+}
+.kitty-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zone {
+  position: absolute;
+  border: 1.5px dashed rgba(255,255,255,.92);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(31,36,48,.10);
+}
+.zone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: .22;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.zone.upper, .zone.jaw {
+  border: 2px dashed #9F85D6;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.65);
+}
+.zone.lift {
+  border: 2px dashed #EB8B76;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.65);
+}
+.zone.tone {
+  border: 2px dashed #DFB64E;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.65);
+}
+.zone.active {
+  border-style: solid;
+  border-width: 2.5px;
+  box-shadow: 0 0 12px rgba(255,255,255,.92);
+}
+@keyframes facePop {
+  0% { transform: scale(.92); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.face-pop { animation: facePop 240ms ease-out; }
+.click-badge {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #D94F88;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  letter-spacing: -0.02em;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(217,79,136,.38);
+  white-space: nowrap;
+  animation: clickBounce 1.8s ease-in-out infinite;
+}
+.click-badge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-top: 5px solid #D94F88;
+}
+@keyframes clickBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-3px); }
+}
+.zone.upper::after, .zone.jaw::after {
+  background: radial-gradient(circle, rgba(185,163,227,.92) 0%, rgba(185,163,227,.26) 70%, transparent 100%);
+}
+.zone.lift::after {
+  background: radial-gradient(circle, rgba(242,168,152,.92) 0%, rgba(242,168,152,.26) 70%, transparent 100%);
+}
+.zone.tone::after {
+  background: radial-gradient(circle, rgba(237,208,134,.95) 0%, rgba(237,208,134,.30) 70%, transparent 100%);
+}
+.zone.active::after { opacity: .82; transform: scale(1.08); }
+
+.map-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.map-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+.map-sub { margin: 0; font-size: 11.5px; color: var(--quiet); line-height: 1.38; }
+.zone-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.zpill {
+  appearance: none;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  min-height: 36px;
+  padding: 0 8px 0 11px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 120ms ease-out;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+}
+.zpill::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3.5px;
+}
+.zpill.upper::before, .zpill.jaw::before { background: var(--botox-dot); }
+.zpill.lift::before { background: var(--lift-dot); }
+.zpill.tone::before { background: var(--tone-dot); }
+.zpill:active { transform: scale(.95); }
+.zpill.upper, .zpill.jaw { color: var(--botox-ink); }
+.zpill.lift { color: var(--lift-ink); }
+.zpill.tone { color: var(--tone-ink); }
+.zpill.active { outline: 2px solid var(--key); outline-offset: -2px; }
+
+/* Filter chips */
+.filters {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 1px 0;
+  min-width: 0;
+}
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  appearance: none;
+  border: 0;
+  background: rgba(255,255,255,.82);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+  transition: transform 120ms ease-out;
+}
+@media (prefers-color-scheme: dark) { .chip { background: rgba(34,38,50,.9); } }
+.chip:active { transform: scale(.96); }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot.upper, .dot.jaw { background: var(--botox-dot); }
+.dot.lift { background: var(--lift-dot); }
+.dot.tone { background: var(--tone-dot); }
+
+.chip-kitty { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.title-kitty { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.gray-box { background: #E9ECF1; }
+.card.gray-card { background: #E9ECF1; }
+/* Bottom Doctor Note Card */
+.doc-card {
+  margin-top: 32px;
+  border-radius: 20px;
+  padding: 16px 16px 15px;
+  background: var(--card);
+  border: 1.5px solid #F6C2D7;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Inline One-Line Statement above D-Day (HERO level in typographic hierarchy) */
+.sentence-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 5px;
+  padding: 10px 2px 14px;
+  margin-bottom: 2px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2B1E28;
+  letter-spacing: -0.035em;
+  line-height: 1.45;
+}
+.inline-sel {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 34px;
+  padding: 0 18px 1px 4px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2.5px solid #2B1E28;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232B1E28' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1px center;
+  color: #2B1E28;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  cursor: pointer;
+}
+.inline-sel:focus {
+  outline: none;
+  border-bottom-color: #D44787;
+}
+.inline-sel.cat-upper, .inline-sel.cat-jaw,
+.inline-sel.cat-lift, .inline-sel.cat-tone {
+  border-bottom-color: #2B1E28;
+  color: #2B1E28;
+}
+.sentence-count {
+  display: inline-block;
+  padding: 0 3px;
+  color: #D44787;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  background: linear-gradient(transparent 62%, #FFD6E8 62%);
+}
+.doc-card::before {
+  content: none;
+}
+.doc-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: var(--text);
+}
+.doc-persona {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.doc-med {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+  background: #FFF6F9;
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+.card-head.toggleable {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+.card-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chev {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--quiet);
+  transition: transform 180ms ease-out;
+  display: inline-block;
+  line-height: 1;
+}
+.chev.open { transform: rotate(180deg); }
+.card-list-wrap.collapsed { display: none; }
+.doc-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--quiet);
+}
+@media (prefers-color-scheme: dark) {
+  .doc-med { background: rgba(246,155,191,.10); color: #CBD5E1; }
+}
+.card.gray-card .row { background: rgba(255,255,255,.78); }
+.card.gray-card .count { background: rgba(100,116,139,.18); color: #475569; }
+.card.gray-card .row-date { color: #475569; }
+@media (prefers-color-scheme: dark) {
+  .card.gray-card { background: #262A34; }
+  .card.gray-card .row { background: rgba(255,255,255,.07); }
+  .card.gray-card .count, .card.gray-card .row-date { color: #CBD5E1; }
+}
+.pill.gray { background: rgba(100,116,139,.16); color: var(--quiet); }
+.row-tags { display: flex; gap: 4px; align-items: center; }
+
+/* Category cards — clean white + crisp left color bar (Theme 2+3 combo!) */
+.card {
+  border-radius: 20px;
+  padding: 15px 15px 15px 18px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.card.upper, .card.jaw, .card.lift, .card.tone { background: var(--card); }
+.card.upper::before, .card.jaw::before, .card.lift::before, .card.tone::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4.5px;
+}
+.card.upper::before, .card.jaw::before { background: var(--botox-dot); }
+.card.lift::before { background: var(--lift-dot); }
+.card.tone::before { background: var(--tone-dot); }
+.card.pink { background: var(--pink-card); border-color: transparent; padding-left: 15px; }
+.card.pink .card-title, .card.pink .balance-big, .card.pink .balance-big span, .card.pink .row-clinic { color: #FFFFFF; }
+.card.pink .bar-track { background: rgba(255,255,255,.35); }
+.card.pink .bar-fill { background: #FFFFFF; }
+.card.pink .rem-box.chaen { background: #FFFFFF; }
+.card.pink .rem-box.sunghoon { background: #EEF0F4; }
+.card.cal { background: var(--cal-card); border-color: transparent; padding-left: 15px; }
+.card.cal .card-title, .card.cal .cal-dow, .card.cal .cal-legend { color: #FFFFFF; }
+.card.cal .cal-btn { background: rgba(255,255,255,.9); color: #D94F88; }
+@media (prefers-color-scheme: dark) {
+  .card.pink { background: linear-gradient(145deg, #7A234E 0%, #5B1B3E 100%); }
+  .card.pink .rem-box.chaen { background: #2D222B; }
+  .card.pink .rem-box.sunghoon { background: #262A34; }
+  .card.cal { background: linear-gradient(145deg, #7A234E 0%, #5B1B3E 100%); }
+}
+
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-title { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.count { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.card.upper .count, .card.jaw .count { background: var(--botox-chip); color: var(--botox-ink); }
+.card.lift .count { background: var(--lift-chip); color: var(--lift-ink); }
+.card.tone .count { background: var(--tone-chip); color: var(--tone-ink); }
+.card.pink .count { background: var(--pink-chip); color: var(--accent); }
+
+.list { display: flex; flex-direction: column; gap: 6px; }
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: #FAFAFC;
+  border: 1px solid rgba(31,36,48,.04);
+}
+@media (prefers-color-scheme: dark) { .row { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.05); } }
+.row-left { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row-date { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.card.upper .row-date, .card.jaw .row-date { color: var(--botox-ink); }
+.card.lift .row-date { color: var(--lift-ink); }
+.card.tone .row-date { color: var(--tone-ink); }
+.card.pink .row-date { color: var(--accent); }
+.row-main { font-size: 14px; font-weight: 700; line-height: 1.32; }
+.row-clinic { font-size: 12px; color: var(--quiet); }
+.row-right { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 2px; }
+
+.pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.upper, .pill.jaw { background: var(--botox-chip); color: var(--botox-ink); }
+.pill.lift { background: var(--lift-chip); color: var(--lift-ink); }
+.pill.tone { background: var(--tone-chip); color: var(--tone-ink); }
+.pill.pink { background: var(--pink-chip); color: var(--accent); }
+
+/* Vance Shared Balance — distinct backgrounds for 채은 & 성훈 */
+.balance-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.balance-big { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); }
+.balance-big span { font-size: 13px; font-weight: 600; color: var(--quiet); margin-left: 4px; }
+.bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.78); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FB7185, #E14D8A); }
+.rem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 2px; }
+.rem-box { border-radius: 13px; padding: 11px 12px; }
+.rem-box.chaen { background: var(--chaen-box); }
+.rem-box.sunghoon { background: var(--gray-box); }
+.rem-name { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+.rem-detail { font-size: 12px; color: var(--quiet); line-height: 1.48; }
+
+/* Sticker Calendar (user1 only) */
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-nav { display: flex; align-items: center; gap: 6px; }
+.cal-btn {
+  appearance: none;
+  border: 0;
+  background: var(--pink-chip);
+  color: var(--accent);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+}
+.cal-legend { display: flex; gap: 10px; font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.cal-dow { font-size: 11px; font-weight: 700; color: var(--quiet); padding: 4px 0; }
+.cal-cell {
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,.72);
+  min-height: 46px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+@media (prefers-color-scheme: dark) { .cal-cell { background: rgba(255,255,255,.06); } }
+.cal-cell.empty { background: transparent; cursor: default; }
+.cal-cell.today { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cal-cell.has-event { background: #FFFFFF; box-shadow: 0 2px 8px rgba(31,36,48,.08); }
+@media (prefers-color-scheme: dark) { .cal-cell.has-event { background: rgba(255,255,255,.14); } }
+.cal-cell.selected { background: var(--key); color: var(--on-key); }
+.cal-stamps { display: flex; gap: 1px; flex-wrap: wrap; justify-content: center; font-size: 12px; line-height: 1; }
+.cal-detail { background: rgba(255,255,255,.82); border-radius: 13px; padding: 11px 12px; font-size: 12.5px; line-height: 1.5; color: var(--text); }
+@media (prefers-color-scheme: dark) { .cal-detail { background: rgba(255,255,255,.08); } }
+
+/* Action buttons */
+.actions { display: flex; gap: 10px; }
+.btn-primary, .btn-secondary {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 16px;
+  border: 0;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 120ms ease-out;
+}
+.btn-primary { background: var(--key); color: var(--on-key); }
+.btn-secondary { background: rgba(255,255,255,.86); color: var(--text); }
+@media (prefers-color-scheme: dark) { .btn-secondary { background: rgba(34,38,50,.9); } }
+.btn-primary:active, .btn-secondary:active { transform: scale(.96); }
+
+/* Sheet modal */
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(21, 24, 33, .44);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.sheet-bg.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 34px rgba(31, 36, 48, .18);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+@media (prefers-color-scheme: dark) { .sheet { background: #1E222E; } }
+.sheet h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.field input, .field select {
+  appearance: none;
+  border: 0;
+  background: #F3F5F8;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  min-height: 44px;
+}
+@media (prefers-color-scheme: dark) { .field input, .field select { background: rgba(255,255,255,.08); } }
+.sheet-btns { display: flex; gap: 8px; margin-top: 2px; }
+.del-btn { appearance: none; border: 0; background: transparent; color: var(--quiet); font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 3px 5px; cursor: pointer; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 60;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.glyph { width: 16px; height: 16px; flex-shrink: 0; }
+.foot-note { font-size: 11.5px; color: var(--faint); text-align: center; line-height: 1.45; }
+
+@media (min-width: 700px) {
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
+/* Native iOS-style frosted Bottom Tab Bar */
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
+.bottom-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(217, 118, 158, .14);
+  border-radius: 24px;
+  box-shadow: 0 10px 28px rgba(176, 110, 140, .18);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px 4px;
+  max-width: 796px;
+  margin: 0 auto;
+}
+@media (prefers-color-scheme: dark) {
+  .bottom-nav {
+    background: rgba(28, 31, 41, 0.92);
+    border-color: rgba(255, 255, 255, .09);
+  }
+}
+.bnav-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: color 140ms ease-out, transform 120ms ease-out;
+}
+.bnav-btn:active { transform: scale(.93); }
+.bnav-btn.active { color: #D94F88; background: rgba(246, 155, 191, .14); }
+.bnav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="title-wrap">
+      <i class="title-sparkle s1" aria-hidden="true">✦</i>
+      <i class="title-sparkle s2" aria-hidden="true">✦</i>
+      <i class="title-sparkle s3" aria-hidden="true">✧</i>
+      <i class="title-sparkle s4" aria-hidden="true">✦</i>
+      <img src="kitty-s-wink.png" class="head-kitty" alt="윙크 키티">
+      <h1 class="title-main" aria-label="예뻐지자 수첩 (공유용)"><span class="w w1">예</span><span class="w w2">뻐</span><span class="w w3">지</span><span class="w w4">자</span><span class="wsp"></span><span class="w w5">수</span><span class="w w6">첩</span></h1>
+    </div>
+    <button class="copy-btn" id="copyBtn" type="button">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
+      복붙
+    </button>
+  </header>
+
+  <!-- 0. Inline One-Line Summary Bar -->
+  <div class="sentence-bar" id="sentenceBar"></div>
+
+  <!-- 1. Compact Elapsed-Time Dashboard at VERY TOP -->
+  <div class="dash-grid" id="dashGrid"></div>
+
+  <!-- 2. Compact Kitty Face Map Card -->
+  <section class="map-card">
+    <div class="kitty-stage">
+      <img id="faceMapImg" src="kitty-face.png" alt="화이트 키티 얼굴 시술 맵">
+      <button class="zone upper" data-zone="upper" aria-label="이마 보기" style="left:33%;top:31%;width:34%;height:15%;"></button>
+      <button class="zone upper" data-zone="upper" aria-label="미간 보기" style="left:43%;top:45%;width:14%;height:10%;"></button>
+      <button class="zone jaw" data-zone="jaw" aria-label="왼쪽 사각턱 보기" style="left:19%;top:62%;width:20%;height:14%;"></button>
+      <button class="zone jaw" data-zone="jaw" aria-label="오른쪽 사각턱 보기" style="left:61%;top:62%;width:20%;height:14%;"></button>
+      <button class="zone lift" data-zone="lift" aria-label="리프팅 보기" style="left:14%;top:49%;width:20%;height:18%;"></button>
+      <button class="zone tone" data-zone="tone" aria-label="토닝 보기" style="left:66%;top:49%;width:20%;height:18%;"></button>
+      <span class="click-badge" aria-hidden="true">눌러 봐! ↓</span>
+    </div>
+    <div class="map-side">
+      <h2 class="map-title" id="mapStatus">부위별 시술 맵</h2>
+      <p class="map-sub">얼굴 부위나 아래 버튼을 누르면 해당 기록만 바로 보여 줘요.</p>
+      <div class="zone-pills">
+        <button class="zpill upper" data-zone="upper" type="button">미간·이마</button>
+        <button class="zpill jaw" data-zone="jaw" type="button">사각턱</button>
+        <button class="zpill lift" data-zone="lift" type="button">리프팅</button>
+        <button class="zpill tone" data-zone="tone" type="button">토닝</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Filter Chips -->
+  <nav class="filters" aria-label="보기 선택">
+    <button class="chip" data-filter="all" aria-pressed="true">전체</button>
+    <button class="chip" data-filter="schedule" aria-pressed="false"><img src="kitty-face.png" class="chip-kitty" alt="">공동관리</button>
+    <button class="chip" data-filter="calendar" aria-pressed="false">달력</button>
+    <button class="chip" data-filter="upper" aria-pressed="false"><span class="dot upper"></span>미간·이마</button>
+    <button class="chip" data-filter="jaw" aria-pressed="false"><span class="dot jaw"></span>사각턱</button>
+    <button class="chip" data-filter="lift" aria-pressed="false"><span class="dot lift"></span>리프팅</button>
+    <button class="chip" data-filter="tone" aria-pressed="false"><span class="dot tone"></span>토닝</button>
+  </nav>
+
+  <div id="sections"></div>
+
+  <div class="actions" style="grid-template-columns:1fr;">
+    <button class="btn-primary" id="openAdd" type="button">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+      새 시술 기록
+    </button>
+  </div>
+
+  <p class="foot-note">추가한 기록은 내 브라우저에만 자동 저장되며 외부로 전송되지 않아요. 브라우저 캐시를 지우거나 기기를 바꾸면 초기화돼요.</p>
+</div>
+
+<!-- Add Modal -->
+<div class="sheet-bg" id="sheetBg" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h2 id="sheetTitle">새 시술 기록 추가</h2>
+    <div class="field">
+      <label for="fCat">분류</label>
+      <select id="fCat">
+        <option value="upper">보톡스 - 미간·이마</option>
+        <option value="jaw">보톡스 - 사각턱</option>
+        <option value="lift">리프팅</option>
+        <option value="tone">토닝</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fDate">날짜 (예: 26.12.22)</label>
+      <input id="fDate" type="text" placeholder="26.12.22">
+    </div>
+    <div class="field">
+      <label for="fName">시술 내역 (부위(용량, 제품) 형식)</label>
+      <input id="fName" type="text" placeholder="예: 사각턱(50유닛, 제오민)">
+    </div>
+    <div class="field">
+      <label for="fClinic">병원명</label>
+      <input id="fClinic" type="text" placeholder="예: 동안조각의원">
+    </div>
+    <div class="field">
+      <label for="fGap">이전 대비 간격 (선택)</label>
+      <input id="fGap" type="text" placeholder="예: 1.5개월">
+    </div>
+    <div class="sheet-btns">
+      <button class="btn-secondary" id="closeAdd" type="button">취소</button>
+      <button class="btn-primary" id="saveAdd" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Copy Text Modal -->
+<div class="sheet-bg" id="copyBg" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="sheet">
+    <h2 id="copyTitle">공유·복붙용 텍스트</h2>
+    <p class="row-clinic" style="margin:0">아래 칸을 길게 눌러 전체 선택 후 복사하시면 돼요.</p>
+    <textarea id="copyArea" readonly style="width:100%;height:260px;border:0;border-radius:14px;background:#F3F5F8;color:var(--text);font-family:inherit;font-size:13px;line-height:1.5;padding:12px;resize:none;user-select:text;-webkit-user-select:text;"></textarea>
+    <div class="sheet-btns">
+      <button class="btn-primary" id="closeCopy" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BASE_RECORDS = {
+  upper: [
+    { id: 'u1', date: '24.05.12', name: '미간(25유닛, 나보타)', clinic: '동안조각의원', gap: '' },
+    { id: 'u2', date: '24.11.03', name: '이마·미간(40유닛, 제오민)', clinic: '개기름아닌물광의원', gap: '5.7개월' },
+    { id: 'u3', date: '25.04.19', name: '이마·미간(40유닛, 코어톡스)', clinic: '너만예뻐지냐의원 강남', gap: '5.5개월' },
+    { id: 'u4', date: '25.09.28', name: '이마·미간(35유닛, 제오민)', clinic: '내얼굴물광피부과', gap: '5.3개월' },
+    { id: 'u5', date: '26.03.14', name: '이마·눈가(40유닛, 나보타)', clinic: '모공실종피부과', gap: '5.5개월' },
+    { id: 'u6', date: '26.08.22', name: '이마·미간(40유닛, 제오민)', clinic: '개기름아닌물광의원', gap: '5.3개월' }
+  ],
+  jaw: [
+    { id: 'j1', date: '23.08.15', name: '사각턱(60유닛, 나보타)', clinic: '동안조각의원', gap: '' },
+    { id: 'j2', date: '24.06.20', name: '사각턱(50유닛, 코어톡스)', clinic: '너만예뻐지냐의원 강남', gap: '10.2개월' },
+    { id: 'j3', date: '25.04.19', name: '사각턱(50유닛, 제오민)', clinic: '내얼굴물광피부과', gap: '10개월' },
+    { id: 'j4', date: '26.02.28', name: '사각턱(50유닛, 코어톡스)', clinic: '모공실종피부과', gap: '10.3개월' }
+  ],
+  lift: [
+    { id: 'l1', date: '24.04.08', tag: '고주파(RF)', name: '인모드FX + 포마(얼굴 전체)', clinic: '너만예뻐지냐의원 강남', gap: '' },
+    { id: 'l2', date: '24.10.19', tag: '초음파(HIFU)', name: '슈링크유니버스(600샷) + LDM물방울', clinic: '동안조각의원', gap: '6.4개월' },
+    { id: 'l3', date: '25.07.05', tag: '고주파(RF)', name: '써마지FLX(600샷) + 리쥬란힐러(2cc)', clinic: '내얼굴물광피부과', gap: '8.5개월' },
+    { id: 'l4', date: '26.11.28', tag: '초음파+고주파', name: '울쎄라(300샷) + 인모드FX(잔여 1회)', clinic: '개기름아닌물광의원', gap: '16.8개월' }
+  ],
+  tone: [
+    { id: 't1', date: '25.11.15', name: '라라필 + 제네시스 레이저(5회)', clinic: '모공실종피부과', gap: '' },
+    { id: 't2', date: '26.12.12', name: '아쿠아필 + LED진정 + 비타민관리(잔여 7회)', clinic: '동안조각의원', gap: '12.9개월' }
+  ]
+};
+
+const DASH_CONFIG = [
+  { key: 'upper', label: '미간·이마', targetDays: 120, cycleText: '4개월' },
+  { key: 'jaw', label: '사각턱', targetDays: 300, cycleText: '10개월' },
+  { key: 'lift', label: '리프팅', targetDays: 30, cycleText: '1달' },
+  { key: 'tone', label: '피코토닝', targetDays: 14, cycleText: '2주' }
+];
+
+const VANCE_HISTORY = {
+  chaen: [
+    { date: '26.12.12', kind: '관리·토닝', label: '아쿠아필 + LED진정 + 비타민관리(7회)', meta: '450,000원 · 10회 중 잔여 7회', cat: 'tone' },
+    { date: '26.11.28', kind: '리프팅', label: '인모드FX + 리쥬란힐러 2cc(1회)', meta: '690,000원 · 2회 중 잔여 1회 · 고주파(RF)', cat: 'lift' },
+    { date: '26.11.28', kind: '스킨케어', label: '수분 진정 모델링 팩', meta: '30,000원', cat: 'pink' }
+  ],
+  sunghoon: [
+    { date: '26.12.05', kind: '레이저·제모', label: '라라필 + 제모(잔여 4회)', meta: '10회/5회권 차감', cat: 'gray' },
+    { date: '26.11.21', kind: '리프팅', label: '슈링크유니버스(600샷) + LDM물방울', meta: '480,000원 · 초음파(HIFU)', cat: 'lift' },
+    { date: '26.11.21', kind: '스킨케어', label: '모공 프락셀 관리(1회)', meta: '200,000원', cat: 'tone' },
+    { date: '26.11.14', kind: '보톡스', label: '스킨보톡스(나보타)', meta: '150,000원', cat: 'upper' }
+  ]
+};
+
+const CAT_META = {
+  upper: { title: '보톡스 - 미간·이마', cls: 'upper', stamp: '🩵' },
+  jaw: { title: '보톡스 - 사각턱', cls: 'jaw', stamp: '🩵' },
+  lift: { title: '리프팅', cls: 'lift', stamp: '💚' },
+  tone: { title: '토닝', cls: 'tone', stamp: '🍋' }
+};
+
+function parseShortDate(s) {
+  const m = String(s || '').match(/(\d{2})\.(\d{2})(?:\.(\d{2}))?/);
+  if (!m) return null;
+  return new Date(2000 + parseInt(m[1], 10), parseInt(m[2], 10) - 1, m[3] ? parseInt(m[3], 10) : 1);
+}
+function toISO(dt) {
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+function formatShortElapsed(days) {
+  if (days < 0) return '예정';
+  if (days === 0) return '오늘';
+  if (days < 30) return `${days}일째`;
+  const mo = Math.floor(days / 30);
+  const rem = days % 30;
+  return rem > 0 ? `${mo}개월 ${rem}일` : `${mo}개월`;
+}
+function getCustomRecords() {
+  const out = { upper: [], jaw: [], lift: [], tone: [] };
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || !k.startsWith('derma_rec_')) continue;
+    try {
+      const obj = JSON.parse(localStorage.getItem(k));
+      if (obj && out[obj.cat]) out[obj.cat].push({ ...obj, key: k });
+    } catch (_) {}
+  }
+  Object.keys(out).forEach(cat => out[cat].sort((a, b) => (a.created || 0) - (b.created || 0)));
+  return out;
+}
+function getAllRecords() {
+  const custom = getCustomRecords();
+  const merged = {};
+  Object.keys(BASE_RECORDS).forEach(cat => { merged[cat] = [...BASE_RECORDS[cat], ...custom[cat]]; });
+  return merged;
+}
+function dDay(iso) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((new Date(iso + 'T00:00:00') - today) / 86400000);
+  if (diff === 0) return 'D-DAY';
+  return diff > 0 ? 'D-' + diff : 'D+' + Math.abs(diff);
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+function buildCopyText() {
+  const all = getAllRecords();
+  const sortDesc = (arr) => [...arr].sort((a, b) => (parseShortDate(b.date)?.getTime() || 0) - (parseShortDate(a.date)?.getTime() || 0));
+  const fmt = (arr) => sortDesc(arr).map(r => `• ${r.date} | ${r.name} | ${r.clinic}${r.gap ? ` (${r.gap})` : ''}`).join('\n');
+  return [
+    '🩵 보톡스 - 미간·이마', fmt(all.upper), '',
+    '🩵 보톡스 - 사각턱', fmt(all.jaw), '',
+    '💚 리프팅', fmt(all.lift), '',
+    '🍋 토닝', fmt(all.tone)
+  ].join('\n');
+}
+
+function renderDashboard(all) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const grid = document.getElementById('dashGrid');
+  grid.innerHTML = DASH_CONFIG.map(cfg => {
+    const list = all[cfg.key] || [];
+    const last = list[list.length - 1];
+    const dt = last ? parseShortDate(last.date) : null;
+    const days = dt ? Math.round((today - dt) / 86400000) : 0;
+    const rem = cfg.targetDays - days;
+    const pct = Math.min(100, Math.max(8, Math.round((days / cfg.targetDays) * 100)));
+    const sel = activeFilter === cfg.key ? 'selected' : '';
+    const dText = rem > 0 ? `D-${rem}` : rem === 0 ? 'D-DAY' : `D+${Math.abs(rem)}`;
+    const subText = `${days}일째 (${cfg.cycleText}마다)`;
+    const dueCls = rem <= 0 ? ' style="color:var(--accent)"' : '';
+    const barCls = rem <= 0 ? ' style="width:100%;background:var(--accent)"' : ` style="width:${pct}%"`;
+    return `
+      <button class="dash-tile ${cfg.key} ${sel}" type="button" data-jump="${cfg.key}">
+        <span class="dash-label">${cfg.label}</span>
+        <span class="dash-elapsed"${dueCls}>${dText}</span>
+        <span class="dash-date">${subText}</span>
+        <div class="mini-bar"><div class="mini-bar-fill"${barCls}></div></div>
+      </button>
+    `;
+  }).join('');
+  grid.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeFilter = activeFilter === btn.dataset.jump ? 'all' : btn.dataset.jump;
+      sessionStorage.setItem('derma_tab', activeFilter);
+      render();
+    });
+  });
+}
+
+function syncFaceMap() {
+  document.querySelectorAll('.zone, .zpill').forEach(el => {
+    el.classList.toggle('active', activeFilter === el.dataset.zone);
+  });
+  document.getElementById('mapStatus').textContent = CAT_META[activeFilter] ? CAT_META[activeFilter].title : '부위별 시술 맵';
+  const img = document.getElementById('faceMapImg');
+  if (img) {
+    const MAP_EXPR = {
+      upper: 'kitty-expr-wink.png',
+      jaw: 'kitty-expr-wink.png',
+      lift: 'kitty-expr-surprised.png',
+      tone: 'kitty-expr-blep.png'
+    };
+    const nextSrc = MAP_EXPR[activeFilter] || 'kitty-face.png';
+    if (img.getAttribute('src') !== nextSrc) {
+      img.src = nextSrc;
+      img.classList.remove('face-pop');
+      void img.offsetWidth;
+      img.classList.add('face-pop');
+    }
+  }
+}
+
+const openCats = new Set();
+
+function makeRecordCard(cat, rows, collapsible = false) {
+  const m = CAT_META[cat];
+  const sorted = [...rows].sort((a, b) => (parseShortDate(b.date)?.getTime() || 0) - (parseShortDate(a.date)?.getTime() || 0));
+  const isOpen = !collapsible || openCats.has(cat);
+  const card = document.createElement('section');
+  card.className = `card ${m.cls}`;
+  const CAT_KITTY = {
+    upper: 'kitty-face.png',
+    jaw: 'kitty-face.png',
+    lift: 'kitty-face.png',
+    tone: 'kitty-face.png'
+  };
+  const CAT_TARGET_MO = { upper: 4, jaw: 10, lift: 6, tone: 0.5 };
+  const parseMonths = (g) => {
+    if (!g) return null;
+    const m = String(g).match(/([\d.]+)\s*개월/);
+    return m ? parseFloat(m[1]) : null;
+  };
+  const chrono = [...rows].sort((a, b) => (parseShortDate(a.date)?.getTime() || 0) - (parseShortDate(b.date)?.getTime() || 0));
+  const bars = chrono.map(r => ({
+    ym: (r.date || '').split('.').slice(0, 2).join('.'),
+    val: parseMonths(r.gap)
+  })).filter(b => b.val !== null);
+  const targetMo = CAT_TARGET_MO[cat] || 4;
+  const maxMo = Math.max(targetMo * 1.25, ...bars.map(b => b.val), 1);
+  const avgMo = bars.length ? (bars.reduce((s, b) => s + b.val, 0) / bars.length).toFixed(1) : null;
+  const targetPct = Math.min(92, Math.max(12, Math.round((targetMo / maxMo) * 100)));
+
+  const flowHtml = bars.length >= 2 ? `
+    <div class="chart-box" aria-label="시술 간격 추이 그래프">
+      <div class="chart-meta">
+        <span>간격 추이 (단위: 개월) · 평균 ${avgMo}개월</span>
+        <span>점선: 목표 ${targetMo}개월</span>
+      </div>
+      <div class="chart-stage">
+        <div class="chart-target" style="bottom:calc(18px + ${targetPct} * 0.44px);"></div>
+        ${bars.map(b => {
+          const h = Math.max(6, Math.round((b.val / maxMo) * 44));
+          const isShort = b.val < targetMo * 0.75;
+          return `
+            <div class="bar-col">
+              <span class="bar-val">${b.val}개월</span>
+              <div class="bar-rect ${isShort ? 'short' : ''}" style="height:${h}px;"></div>
+              <span class="bar-lbl">${b.ym}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+  const kittyImg = CAT_KITTY[cat] || 'kitty-face.png';
+  card.innerHTML = `
+    ${collapsible ? `
+      <button class="card-head toggleable" type="button" data-toggle="${cat}" aria-expanded="${isOpen ? 'true' : 'false'}">
+        <span class="card-title"><img src="${kittyImg}" class="cat-kitty" alt="">${m.title}</span>
+        <span class="card-head-right">
+          <span class="count">${sorted.length}회</span>
+          <span class="chev ${isOpen ? 'open' : ''}" aria-hidden="true">⌄</span>
+        </span>
+      </button>
+    ` : `
+      <div class="card-head">
+        <h2 class="card-title"><img src="${kittyImg}" class="cat-kitty" alt="">${m.title}</h2>
+        <span class="count">${sorted.length}회</span>
+      </div>
+    `}
+    <div class="list card-list-wrap ${isOpen ? '' : 'collapsed'}">
+      ${flowHtml}
+      ${sorted.map(r => `
+        <div class="row">
+          <div class="row-left">
+            <div class="row-date">${r.date}</div>
+            <div class="row-main">${r.name}</div>
+            <div class="row-clinic">${r.clinic}</div>
+          </div>
+          <div class="row-right">
+            <div class="row-tags">
+              ${r.tag ? `<span class="pill pink">${r.tag}</span>` : ''}
+              ${r.gap ? `<span class="pill ${m.cls}">${r.gap}</span>` : ''}
+            </div>
+            ${r.key ? `<button class="del-btn" data-del="${r.key}" type="button">삭제</button>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  if (collapsible) {
+    card.querySelector('[data-toggle]').addEventListener('click', () => {
+      if (openCats.has(cat)) openCats.delete(cat); else openCats.add(cat);
+      render();
+    });
+  }
+  return card;
+}
+
+let calYear = 2026;
+let calMonth = 11;
+let selectedCalDate = '2026-12-21';
+
+function buildEventMap(all) {
+  const map = {};
+  const add = (iso, entry) => { if (!map[iso]) map[iso] = []; map[iso].push(entry); };
+  Object.keys(all).forEach(cat => {
+    all[cat].forEach(r => {
+      if (!/\d{2}\.\d{2}\.\d{2}/.test(r.date)) return;
+      const dt = parseShortDate(r.date);
+      if (!dt) return;
+      add(toISO(dt), { stamp: CAT_META[cat].stamp, title: r.name, sub: r.clinic });
+    });
+  });
+  // Completed treatments only — never put unperformed/future 2027 items on the calendar!
+  return map;
+}
+
+function makeCalendarCard(all) {
+  const events = buildEventMap(all);
+  const card = document.createElement('section');
+  card.className = 'card cal';
+  const firstDow = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const todayIso = toISO(new Date());
+
+  let cells = '';
+  for (let i = 0; i < firstDow; i++) cells += `<div class="cal-cell empty"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs = events[iso] || [];
+    const uniqueStamps = [...new Set(evs.map(e => e.stamp))].slice(0, 3).join('');
+    const cls = ['cal-cell', evs.length ? 'has-event' : '', iso === todayIso ? 'today' : '', iso === selectedCalDate ? 'selected' : ''].join(' ');
+    cells += `<button class="${cls}" type="button" data-iso="${iso}"><span>${d}</span><span class="cal-stamps">${uniqueStamps}</span></button>`;
+  }
+
+  const selEvents = events[selectedCalDate] || [];
+  const detailHtml = selEvents.length
+    ? selEvents.map(e => `<div>${e.stamp} <strong>${e.title}</strong> · ${e.sub}</div>`).join('')
+    : `<div>${selectedCalDate} · 완료된 시술 내역이 없어요.</div>`;
+
+  card.innerHTML = `
+    <img src="kitty-s-cal.png" class="peek-kitty" alt="괄사 키티">
+    <div class="cal-head">
+      <h2 class="card-title">${calYear}년 ${calMonth+1}월 시술 달력</h2>
+      <div class="cal-nav">
+        <button class="cal-btn" id="calPrev" type="button" aria-label="이전 달">‹</button>
+        <button class="cal-btn" id="calNext" type="button" aria-label="다음 달">›</button>
+      </div>
+    </div>
+    <div class="cal-legend">
+      <span>🍋 피코토닝</span>
+      <span>🩵 보톡스</span>
+      <span>💚 리프팅</span>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-dow">일</div><div class="cal-dow">월</div><div class="cal-dow">화</div>
+      <div class="cal-dow">수</div><div class="cal-dow">목</div><div class="cal-dow">금</div><div class="cal-dow">토</div>
+      ${cells}
+    </div>
+    <div class="cal-detail">${detailHtml}</div>
+  `;
+
+  card.querySelector('#calPrev').addEventListener('click', () => {
+    calMonth -= 1; if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+    render();
+  });
+  card.querySelector('#calNext').addEventListener('click', () => {
+    calMonth += 1; if (calMonth > 11) { calMonth = 0; calYear += 1; }
+    render();
+  });
+  card.querySelectorAll('[data-iso]').forEach(btn => {
+    btn.addEventListener('click', () => { selectedCalDate = btn.dataset.iso; render(); });
+  });
+  return card;
+}
+
+let activePerson = sessionStorage.getItem('derma_person') || 'chaen';
+
+function makeVanceCard() {
+  const bal = document.createElement('section');
+  bal.className = 'card pink';
+  const pct = Math.round((2000000 / 4000000) * 100);
+  bal.innerHTML = `
+    <div class="card-head">
+      <h2 class="card-title"><img src="kitty-face.png" class="title-kitty" alt="">공동 적립금</h2>
+      <span class="count">충전 400만</span>
+    </div>
+    <div class="balance-top">
+      <div class="balance-big">2,000,000<span>원 남음</span></div>
+      <div class="row-clinic">사용 2,000,000원</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:${100 - pct}%"></div></div>
+    <div class="rem-grid">
+      <button class="rem-box chaen" type="button" data-person="chaen">
+        <div class="rem-name">나</div>
+        <div class="rem-detail">인모드FX(2회)<br>아쿠아필(7회)</div>
+      </button>
+      <button class="rem-box sunghoon" type="button" data-person="sunghoon">
+        <div class="rem-name">짝꿍</div>
+        <div class="rem-detail">제모(3회)<br>인모드FX(2회)<br>아쿠아필(7회)</div>
+      </button>
+    </div>
+  `;
+  bal.querySelectorAll('[data-person]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activePerson = btn.dataset.person;
+      activeFilter = 'schedule';
+      sessionStorage.setItem('derma_person', activePerson);
+      sessionStorage.setItem('derma_tab', activeFilter);
+      render();
+    });
+  });
+  return bal;
+}
+
+function makeHistorySection(title, items, cardCls) {
+  const sec = document.createElement('section');
+  sec.className = `card ${cardCls}`;
+  sec.innerHTML = `
+    <div class="card-head">
+      <h2 class="card-title">${title}</h2>
+      <span class="count">${items.length}건</span>
+    </div>
+    <div class="list">
+      ${items.map(item => `
+        <div class="row">
+          <div class="row-left">
+            <div class="row-date">${item.date}</div>
+            <div class="row-main">${item.label}</div>
+            <div class="row-clinic">${item.meta}</div>
+          </div>
+          <div class="row-right">
+            <span class="pill ${item.cat}">${item.kind}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  return sec;
+}
+
+function makeScheduleCards() {
+  const wrap = document.createElement('div');
+  wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.gap = '12px';
+  wrap.appendChild(makeVanceCard());
+
+  const tabs = document.createElement('div');
+  tabs.className = 'person-tabs';
+  tabs.innerHTML = `
+    <button class="ptab chaen ${activePerson === 'chaen' ? 'active' : ''}" type="button" data-ptab="chaen">나</button>
+    <button class="ptab sunghoon ${activePerson === 'sunghoon' ? 'active' : ''}" type="button" data-ptab="sunghoon">짝꿍</button>
+  `;
+  tabs.querySelectorAll('[data-ptab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activePerson = btn.dataset.ptab;
+      sessionStorage.setItem('derma_person', activePerson);
+      render();
+    });
+  });
+  wrap.appendChild(tabs);
+
+  if (activePerson === 'chaen') {
+    wrap.appendChild(makeHistorySection('내 시술 내역', VANCE_HISTORY.chaen, 'upper'));
+  } else {
+    wrap.appendChild(makeHistorySection('짝꿍 시술 내역', VANCE_HISTORY.sunghoon, 'gray-card'));
+  }
+  return wrap;
+}
+
+let activeFilter = sessionStorage.getItem('derma_tab') || 'all';
+let sentenceYear = sessionStorage.getItem('derma_tpl_sent_year') || String(new Date().getFullYear());
+let sentenceCat = sessionStorage.getItem('derma_tpl_sent_cat') || 'lift';
+
+function renderSentenceBar(all) {
+  const host = document.getElementById('sentenceBar');
+  if (!host) return;
+  const catOptions = [
+    { key: 'all', label: '전체 시술', particle: '을' },
+    { key: 'upper', label: '보톡스(미간,이마)', particle: '를' },
+    { key: 'jaw', label: '보톡스(턱)', particle: '을' },
+    { key: 'lift', label: '리프팅', particle: '을' },
+    { key: 'tone', label: '토닝', particle: '을' }
+  ];
+  const flat = [];
+  ['upper', 'jaw', 'lift', 'tone'].forEach(cat => {
+    (all[cat] || []).forEach(r => {
+      const dt = parseShortDate(r.date);
+      if (!dt) return;
+      flat.push({ cat, year: String(dt.getFullYear()) });
+    });
+  });
+  const years = [...new Set(flat.map(x => x.year))].sort((a, b) => Number(b) - Number(a));
+  if (sentenceYear !== 'all' && !years.includes(sentenceYear)) {
+    sentenceYear = years[0] || 'all';
+  }
+  const count = flat.filter(x =>
+    (sentenceYear === 'all' || x.year === sentenceYear) &&
+    (sentenceCat === 'all' || x.cat === sentenceCat)
+  ).length;
+  const curCat = catOptions.find(c => c.key === sentenceCat) || catOptions[0];
+
+  const yearHtml = [`<option value="all"${sentenceYear === 'all' ? ' selected' : ''}>전체</option>`]
+    .concat(years.map(y => `<option value="${y}"${sentenceYear === y ? ' selected' : ''}>${y}년</option>`))
+    .join('');
+  const catHtml = catOptions
+    .map(c => `<option value="${c.key}"${sentenceCat === c.key ? ' selected' : ''}>${c.label}</option>`)
+    .join('');
+
+  host.innerHTML = `
+    <select class="inline-sel" id="sentYearSel" aria-label="연도 선택">${yearHtml}</select>
+    <select class="inline-sel${sentenceCat !== 'all' ? ' cat-' + sentenceCat : ''}" id="sentCatSel" aria-label="시술 선택">${catHtml}</select>
+    <span>${curCat.particle}</span>
+    <span class="sentence-count">${count}회</span>
+    <span>했어요</span>
+  `;
+
+  host.querySelector('#sentYearSel').addEventListener('change', (e) => {
+    sentenceYear = e.target.value;
+    sessionStorage.setItem('derma_tpl_sent_year', sentenceYear);
+    renderSentenceBar(all);
+  });
+  host.querySelector('#sentCatSel').addEventListener('change', (e) => {
+    sentenceCat = e.target.value;
+    sessionStorage.setItem('derma_tpl_sent_cat', sentenceCat);
+    renderSentenceBar(all);
+  });
+}
+
+function render() {
+  const all = getAllRecords();
+  renderSentenceBar(all);
+  renderDashboard(all);
+  syncFaceMap(); if (typeof syncBottomNav === "function") syncBottomNav();
+
+  document.querySelectorAll('.chip').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.filter === activeFilter ? 'true' : 'false');
+  });
+
+  const host = document.getElementById('sections');
+  host.innerHTML = '';
+
+  if (activeFilter === 'all') {
+    const doc = document.createElement('section');
+    doc.className = 'doc-card';
+    doc.style.marginTop = '26px';
+    doc.innerHTML = `
+      <img src="kitty-s-doc.png" class="peek-kitty" alt="닥터 키티">
+      <div style="padding-right:58px;">
+        <div class="card-head">
+          <h2 class="card-title">전문의 한 줄 메모</h2>
+          <span class="count" style="background:#FFF1F6;color:var(--accent);">AI 참고</span>
+        </div>
+        <p class="doc-persona" style="margin-top:4px;">당신은 “계획형 내성방어러” 이군요!</p>
+      </div>
+      <p class="doc-body"><strong>제오민·코어톡스</strong>로 내성 걱정 낮추고, 리프팅도 초음파·고주파를 균형 있게 챙기는 상위 1% 관리파예요!</p>
+      <p class="doc-med"><strong>의학적 소견</strong> · 보톡스는 최소 3개월 이상 간격 유지, 시술 후 보습·자차가 핵심입니다.</p>
+      <p class="doc-note">※ 입력하신 기록 기반 AI 참고 메모이며, 실제 시술·주기는 진료 상담 기준입니다.</p>
+    `;
+    host.appendChild(doc);
+
+    const grid = document.createElement('div');
+    grid.className = 'two-col';
+    grid.style.marginTop = '12px';
+    grid.appendChild(makeRecordCard('upper', all.upper, true));
+    grid.appendChild(makeRecordCard('jaw', all.jaw, true));
+    host.appendChild(grid);
+
+    const grid2 = document.createElement('div');
+    grid2.className = 'two-col';
+    grid2.style.marginTop = '12px';
+    grid2.appendChild(makeRecordCard('lift', all.lift, true));
+    grid2.appendChild(makeRecordCard('tone', all.tone, true));
+    host.appendChild(grid2);
+  } else if (activeFilter === 'calendar') {
+    host.appendChild(makeCalendarCard(all));
+  } else if (activeFilter === 'schedule') {
+    host.appendChild(makeScheduleCards());
+  } else {
+    host.appendChild(makeRecordCard(activeFilter, all[activeFilter]));
+  }
+
+  host.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      localStorage.removeItem(btn.dataset.del);
+      render();
+      showToast('기록을 삭제했어요');
+    });
+  });
+}
+
+document.querySelectorAll('[data-zone]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFilter = activeFilter === btn.dataset.zone ? 'all' : btn.dataset.zone;
+    sessionStorage.setItem('derma_tab', activeFilter);
+    render();
+  });
+});
+document.querySelectorAll('.chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFilter = btn.dataset.filter;
+    sessionStorage.setItem('derma_tab', activeFilter);
+    render();
+  });
+});
+
+const copyBg = document.getElementById('copyBg');
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const area = document.getElementById('copyArea');
+  area.value = buildCopyText();
+  copyBg.classList.add('open');
+  setTimeout(() => { area.focus(); area.select(); }, 100);
+});
+document.getElementById('closeCopy').addEventListener('click', () => copyBg.classList.remove('open'));
+copyBg.addEventListener('click', (e) => { if (e.target === copyBg) copyBg.classList.remove('open'); });
+
+const sheetBg = document.getElementById('sheetBg');
+document.getElementById('openAdd').addEventListener('click', () => sheetBg.classList.add('open'));
+document.getElementById('closeAdd').addEventListener('click', () => sheetBg.classList.remove('open'));
+sheetBg.addEventListener('click', (e) => { if (e.target === sheetBg) sheetBg.classList.remove('open'); });
+
+document.getElementById('saveAdd').addEventListener('click', () => {
+  const cat = document.getElementById('fCat').value;
+  const date = document.getElementById('fDate').value.trim();
+  const name = document.getElementById('fName').value.trim();
+  const clinic = document.getElementById('fClinic').value.trim();
+  const gap = document.getElementById('fGap').value.trim();
+  if (!date || !name || !clinic) {
+    showToast('날짜, 시술, 병원명을 입력해 주세요');
+    return;
+  }
+  const id = 'derma_rec_' + Date.now();
+  localStorage.setItem(id, JSON.stringify({ cat, date, name, clinic, gap, created: Date.now() }));
+  document.getElementById('fDate').value = '';
+  document.getElementById('fName').value = '';
+  document.getElementById('fClinic').value = '';
+  document.getElementById('fGap').value = '';
+  sheetBg.classList.remove('open');
+  activeFilter = 'all';
+  render();
+  showToast('새 시술 기록을 저장했어요!');
+});
+
+render();
+</script>
+
+<nav class="bottom-nav" aria-label="하단 메뉴">
+  <button class="bnav-btn" type="button" data-bnav="all">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+    <span>홈</span>
+  </button>
+  <button class="bnav-btn" type="button" data-bnav="calendar">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <span>달력</span>
+  </button>
+  <button class="bnav-btn" type="button" data-bnav="schedule">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-2.8 2.5-5 5.5-5s5.5 2.2 5.5 5"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.3c2.4.3 4.2 2.1 4.2 4.7"/></svg>
+    <span>공동관리</span>
+  </button>
+  <button class="bnav-btn" type="button" data-bnav="add">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+    <span>기록 추가</span>
+  </button>
+</nav>
+
+<script>
+function syncBottomNav() {
+  document.querySelectorAll('[data-bnav]').forEach(btn => {
+    const k = btn.dataset.bnav;
+    const isActive = (k === 'all' && activeFilter === 'all') || (k === activeFilter && (k === 'calendar' || k === 'schedule'));
+    btn.classList.toggle('active', isActive);
+  });
+}
+document.querySelectorAll('[data-bnav]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.bnav;
+    if (k === 'add') {
+      const addBtn = document.getElementById('openAdd') || document.querySelector('[data-open="add"]') || document.getElementById('addBtn');
+      if (addBtn) { addBtn.click(); return; }
+    }
+    activeFilter = k;
+    sessionStorage.setItem('derma_tab', activeFilter);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
