@@ -137,9 +137,9 @@ body {
   z-index: 1;
   margin: 0;
   font-family: Pretendard, system-ui, -apple-system, sans-serif;
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   color: var(--text);
   line-height: 1.2;
   text-align: center;
@@ -584,6 +584,44 @@ body {
 .zpill.active { outline: 2px solid var(--key); outline-offset: -2px; }
 
 /* Filter chips */
+.filter-divider {
+  flex: 0 0 1.5px;
+  width: 1.5px;
+  height: 22px;
+  background: #DFC3CE;
+  border-radius: 2px;
+  align-self: center;
+  margin: 0 4px;
+}
+.cal.is-partner {
+  background: linear-gradient(145deg, #8EC5FC 0%, #6DAEF5 100%) !important;
+  border-color: #7DB8F7 !important;
+}
+.cal-who-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 4px;
+  background: rgba(255,255,255,0.42);
+  border-radius: 12px;
+}
+.cal-who-btn {
+  min-height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #2B1E28;
+  font-family: Pretendard, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cal-who-btn.active {
+  background: #FFFFFF;
+  color: #1F2430;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
 .filters {
   display: flex;
   gap: 7px;
@@ -645,12 +683,13 @@ body {
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px 5px;
-  padding: 10px 2px 14px;
-  margin-bottom: 2px;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  font-size: 20px;
+  padding: 14px 16px;
+  margin: 4px 0 12px;
+  background: #FFFFFF;
+  border: 1.5px solid #F0D2DF;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(212, 71, 135, 0.06);
+  font-size: 19px;
   font-weight: 700;
   color: #2B1E28;
   letter-spacing: -0.035em;
@@ -1087,6 +1126,7 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
     <button class="chip" data-filter="all" aria-pressed="true">전체</button>
     <button class="chip" data-filter="schedule" aria-pressed="false"><img src="kitty-face.png" class="chip-kitty" alt="">공동관리</button>
     <button class="chip" data-filter="calendar" aria-pressed="false">달력</button>
+    <span class="filter-divider" aria-hidden="true"></span>
     <button class="chip" data-filter="upper" aria-pressed="false"><span class="dot upper"></span>미간·이마</button>
     <button class="chip" data-filter="jaw" aria-pressed="false"><span class="dot jaw"></span>사각턱</button>
     <button class="chip" data-filter="lift" aria-pressed="false"><span class="dot lift"></span>리프팅</button>
@@ -1427,26 +1467,38 @@ function makeRecordCard(cat, rows, collapsible = false) {
 let calYear = 2026;
 let calMonth = 11;
 let selectedCalDate = '2026-12-21';
+let calWho = sessionStorage.getItem('derma_cal_who') || 'all';
 
-function buildEventMap(all) {
+function buildEventMap(all, who = 'all') {
   const map = {};
   const add = (iso, entry) => { if (!map[iso]) map[iso] = []; map[iso].push(entry); };
-  Object.keys(all).forEach(cat => {
-    all[cat].forEach(r => {
+  if (who === 'all' || who === 'chaen') {
+    Object.keys(all).forEach(cat => {
+      all[cat].forEach(r => {
+        if (!/\d{2}\.\d{2}\.\d{2}/.test(r.date)) return;
+        const dt = parseShortDate(r.date);
+        if (!dt) return;
+        add(toISO(dt), { stamp: CAT_META[cat].stamp, title: r.name, sub: `${who === 'all' ? '나 · ' : ''}${r.clinic}`, who: 'chaen' });
+      });
+    });
+  }
+  if (who === 'all' || who === 'sunghoon') {
+    const pStamp = { upper: '🩵', jaw: '🩵', lift: '💚', tone: '🍋', gray: '✨', pink: '🌸' };
+    (VANCE_HISTORY.sunghoon || []).forEach(r => {
       if (!/\d{2}\.\d{2}\.\d{2}/.test(r.date)) return;
       const dt = parseShortDate(r.date);
       if (!dt) return;
-      add(toISO(dt), { stamp: CAT_META[cat].stamp, title: r.name, sub: r.clinic });
+      add(toISO(dt), { stamp: pStamp[r.cat] || '💙', title: r.label, sub: `짝꿍 · ${r.kind}`, who: 'sunghoon' });
     });
-  });
+  }
   // Completed treatments only — never put unperformed/future 2027 items on the calendar!
   return map;
 }
 
 function makeCalendarCard(all) {
-  const events = buildEventMap(all);
+  const events = buildEventMap(all, calWho);
   const card = document.createElement('section');
-  card.className = 'card cal';
+  card.className = 'card cal' + (calWho === 'sunghoon' ? ' is-partner' : '');
   const firstDow = new Date(calYear, calMonth, 1).getDay();
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const todayIso = toISO(new Date());
@@ -1462,9 +1514,10 @@ function makeCalendarCard(all) {
   }
 
   const selEvents = events[selectedCalDate] || [];
+  const whoEmptyLabel = calWho === 'sunghoon' ? '짝꿍' : (calWho === 'chaen' ? '내' : '');
   const detailHtml = selEvents.length
     ? selEvents.map(e => `<div>${e.stamp} <strong>${e.title}</strong> · ${e.sub}</div>`).join('')
-    : `<div>${selectedCalDate} · 완료된 시술 내역이 없어요.</div>`;
+    : `<div>${selectedCalDate} · 완료된 ${whoEmptyLabel} 시술 내역이 없어요.</div>`;
 
   card.innerHTML = `
     <img src="kitty-s-cal.png" class="peek-kitty" alt="괄사 키티">
@@ -1474,6 +1527,11 @@ function makeCalendarCard(all) {
         <button class="cal-btn" id="calPrev" type="button" aria-label="이전 달">‹</button>
         <button class="cal-btn" id="calNext" type="button" aria-label="다음 달">›</button>
       </div>
+    </div>
+    <div class="cal-who-bar" role="group" aria-label="달력 대상 선택">
+      <button class="cal-who-btn ${calWho === 'all' ? 'active' : ''}" type="button" data-calwho="all">전체</button>
+      <button class="cal-who-btn ${calWho === 'chaen' ? 'active' : ''}" type="button" data-calwho="chaen">나</button>
+      <button class="cal-who-btn ${calWho === 'sunghoon' ? 'active' : ''}" type="button" data-calwho="sunghoon">짝꿍</button>
     </div>
     <div class="cal-legend">
       <span>🍋 피코토닝</span>
@@ -1487,6 +1545,14 @@ function makeCalendarCard(all) {
     </div>
     <div class="cal-detail">${detailHtml}</div>
   `;
+
+  card.querySelectorAll('[data-calwho]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      calWho = btn.dataset.calwho;
+      sessionStorage.setItem('derma_cal_who', calWho);
+      render();
+    });
+  });
 
   card.querySelector('#calPrev').addEventListener('click', () => {
     calMonth -= 1; if (calMonth < 0) { calMonth = 11; calYear -= 1; }
